@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1B2340">
+<title>Café Spice Restaurant — Digital Menu | Hotel New Grand, Deoghar</title>
+<meta name="description" content="Café Spice Restaurant at Hotel New Grand, Deoghar — breakfast, Indian mains, tandoori starters, Chinese, thali, desserts and more. Take away, home delivery, pick-up and kitty party.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF3E3;
+    --paper:#FFFBF1;
+    --ink:#1F2238;
+    --muted:#6F6A5E;
+    --chili:#BF3B22;
+    --turmeric:#C98512;
+    --cardamom:#2F6B4A;
+    --line:rgba(27,35,64,.16);
+    --shadow:0 12px 28px rgba(27,35,64,.14);
+    /* Fixed tokens for always-dark bands (header, hero, card headers, footer) */
+    --bar-bg:#1B2340;
+    --bar-bg2:#27325C;
+    --bar-text:#FBF1DC;
+    --bar-gold:#F4B642;
+    --bar-soft:#C9CFE6;
+  }
+  [data-theme="dark"]{
+    --bg:#11141F;
+    --paper:#1A1F31;
+    --ink:#F4ECDC;
+    --muted:#A9A79E;
+    --chili:#FF7D5E;
+    --turmeric:#F4B642;
+    --cardamom:#6FC096;
+    --line:rgba(244,182,66,.22);
+    --shadow:0 12px 28px rgba(0,0,0,.5);
+    --bar-bg:#0D1020;
+    --bar-bg2:#171C36;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Hind',sans-serif; font-size:15px;
+    background:
+      radial-gradient(circle at 6% 6%, rgba(244,182,66,.12), transparent 30%),
+      radial-gradient(circle at 96% 24%, rgba(191,59,34,.07), transparent 32%),
+      var(--bg);
+    color:var(--ink); transition:background .3s, color .3s;
+  }
+  h1,h2,h3,.display{font-family:'Yeseva One',serif; font-weight:400;}
+  a{text-decoration:none; color:inherit;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  img{max-width:100%; display:block;}
+  :focus-visible{outline:2px solid var(--bar-gold); outline-offset:2px;}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  /* ---------- Header ---------- */
+  header{position:sticky; top:0; z-index:50; background:var(--bar-bg); color:var(--bar-text); box-shadow:var(--shadow); border-bottom:3px solid var(--bar-gold);}
+  .header-inner{max-width:1080px; margin:0 auto; padding:9px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .brand{display:flex; align-items:center; gap:11px; min-width:0;}
+  .logo-wrap{width:46px; height:46px; flex-shrink:0; position:relative;}
+  .brand-logo, .logo-fallback{width:46px; height:46px; border-radius:50%; box-shadow:0 0 0 2px var(--bar-gold), 0 4px 10px rgba(0,0,0,.4);}
+  .brand-logo{object-fit:cover; background:#fff; position:relative; z-index:2;}
+  .logo-fallback{position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#F4B642,#BF3B22); color:#1B2340; font-family:'Yeseva One',serif; font-size:19px;}
+  .brand-text{min-width:0;}
+  .brand-text .name{font-family:'Yeseva One',serif; font-size:21px; line-height:1.05; color:var(--bar-gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .brand-text .tagline{font-size:10.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--bar-soft); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .header-actions{display:flex; align-items:center; gap:6px; flex-shrink:0;}
+  .pill-btn{display:flex; align-items:center; gap:6px; padding:7px 11px; border-radius:999px; font-size:12px; font-weight:700; color:var(--bar-text); border:1px solid rgba(244,182,66,.45); background:rgba(255,255,255,.07); white-space:nowrap; flex-shrink:0;}
+  .pill-btn.call{background:var(--bar-gold); color:#1B2340; border-color:var(--bar-gold);}
+  .pill-btn:hover{filter:brightness(1.1);}
+  .theme-switch{display:flex; gap:3px; padding:3px; border-radius:999px; border:1px solid rgba(244,182,66,.45); background:rgba(255,255,255,.07); flex-shrink:0;}
+  .theme-switch button{width:24px; height:24px; border-radius:50%; font-size:12px; color:rgba(251,241,220,.55); display:flex; align-items:center; justify-content:center;}
+  .theme-switch button.active{background:var(--bar-gold); color:#1B2340;}
+  @media (max-width:480px){
+    .hide-sm{display:none;}
+    .header-inner{padding:8px 11px; gap:6px;}
+    .logo-wrap, .brand-logo, .logo-fallback{width:40px; height:40px;}
+    .brand{gap:8px;}
+    .brand-text .name{font-size:17px;}
+    .brand-text .tagline{font-size:8.5px; letter-spacing:.06em;}
+    .pill-btn{padding:7px 9px;}
+  }
+
+  /* ---------- Hero (compact) ---------- */
+  .hero{position:relative; overflow:hidden; background:linear-gradient(120deg,var(--bar-bg) 0%,var(--bar-bg2) 100%); color:var(--bar-text); border-bottom:3px solid var(--bar-gold);}
+  .hero:before{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(244,182,66,.16) 1.2px, transparent 1.4px); background-size:22px 22px; opacity:.55; pointer-events:none;}
+  .hero-inner{position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:13px 18px 14px; text-align:center;}
+  .eyebrow{display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--bar-gold); border:1px solid rgba(244,182,66,.5); padding:3px 12px; border-radius:999px;}
+  .hero h1{font-size:clamp(28px,5.5vw,42px); line-height:1.05; margin:7px 0 4px; color:#FFF6E2;}
+  .hero h1 em{font-style:normal; color:var(--bar-gold);}
+  .services{display:flex; justify-content:center; flex-wrap:wrap; gap:4px 8px; font-size:12px; font-weight:600; color:var(--bar-soft); letter-spacing:.04em;}
+  .services i{font-style:normal; color:var(--bar-gold);}
+  /* steam wisps (signature animation) */
+  .steam{position:absolute; bottom:-14px; width:14px; height:46px; border-radius:50%; background:linear-gradient(0deg,rgba(255,246,226,.0),rgba(255,246,226,.34)); filter:blur(5px); opacity:0; animation:steam 5.5s ease-in infinite; z-index:1; pointer-events:none;}
+  .steam:nth-of-type(1){left:9%; animation-delay:0s;}
+  .steam:nth-of-type(2){left:15%; animation-delay:1.8s;}
+  .steam:nth-of-type(3){left:88%; animation-delay:.9s;}
+  .steam:nth-of-type(4){left:93%; animation-delay:2.7s;}
+  @keyframes steam{0%{transform:translateY(8px) scaleX(1); opacity:0;} 25%{opacity:.8;} 100%{transform:translateY(-70px) scaleX(1.8); opacity:0;}}
+  @media (max-width:480px){ .hero-inner{padding:11px 12px 12px;} .eyebrow{font-size:9px; letter-spacing:.12em;} .services{font-size:11px;} }
+
+  /* ---------- Filters ---------- */
+  .toolbar{max-width:1080px; margin:18px auto 0; padding:0 18px;}
+  .search-box{display:flex; align-items:center; gap:9px; background:var(--paper); border:1.5px solid var(--bar-bg2); border-radius:12px; padding:11px 15px; box-shadow:0 2px 8px rgba(27,35,64,.08);}
+  [data-theme="dark"] .search-box{border-color:var(--turmeric);}
+  .search-box input{border:none; outline:none; flex:1; min-width:0; font-size:15px; font-family:inherit; background:transparent; color:var(--ink);}
+  .search-box input::placeholder{color:var(--muted);}
+  .filters{display:flex; flex-wrap:nowrap; align-items:center; gap:8px; margin-top:10px;}
+  .sel-wrap{position:relative; flex:1 1 0; min-width:0;}
+  .sel-wrap select{width:100%; appearance:none; -webkit-appearance:none; font-family:inherit; font-size:14px; font-weight:600; color:var(--ink); background:var(--paper); border:1.5px solid var(--chili); border-radius:12px; padding:10px 34px 10px 14px; cursor:pointer; text-overflow:ellipsis;}
+  .sel-wrap:after{content:"▾"; position:absolute; right:13px; top:50%; transform:translateY(-52%); color:var(--chili); font-size:14px; pointer-events:none;}
+  .sel-wrap select option{color:#1F2238; background:#FFFBF1;}
+  .seg{display:flex; flex-shrink:0; background:var(--paper); border:1.5px solid var(--bar-bg2); border-radius:12px; padding:3px; gap:2px;}
+  [data-theme="dark"] .seg{border-color:var(--turmeric);}
+  .seg label{position:relative; cursor:pointer;}
+  .seg input{position:absolute; opacity:0; inset:0; margin:0; cursor:pointer;}
+  .seg span{display:flex; align-items:center; gap:5px; padding:7px 11px; border-radius:9px; font-size:13px; font-weight:700; color:var(--ink); white-space:nowrap; transition:.2s;}
+  .seg i{width:9px; height:9px; border-radius:2px; border:2px solid; display:inline-block; flex-shrink:0;}
+  .seg .gv{border-color:#2F8A57;} .seg .gn{border-color:#D13B2B;}
+  .seg input:checked + span{background:var(--bar-bg); color:var(--bar-text);}
+  .seg input:focus-visible + span{outline:2px solid var(--bar-gold); outline-offset:1px;}
+  @media (max-width:430px){ .filters{gap:6px;} .sel-wrap select{font-size:13px; padding:9px 28px 9px 10px;} .sel-wrap:after{right:10px;} .seg span{padding:7px 8px; font-size:12px; gap:4px;} .seg i{width:8px; height:8px;} }
+  @media (max-width:350px){ .seg span{padding:7px 6px; font-size:11px;} .seg i{display:none;} }
+
+  /* ---------- Menu cards ---------- */
+  .menu-section{max-width:1080px; margin:0 auto; padding:6px 18px 26px;}
+  .menu-heading{display:flex; align-items:baseline; gap:10px; margin:16px 2px 14px;}
+  .menu-heading h2{font-size:26px; color:var(--ink);}
+  .menu-heading span{font-size:13px; color:var(--muted);}
+  .cards{display:block;}
+  .cat-card{margin:0 0 22px; background:var(--paper); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 5px 16px rgba(27,35,64,.08);}
+  .card-head{background:linear-gradient(110deg,var(--bar-bg),var(--bar-bg2)); color:var(--bar-gold); padding:11px 16px; border-bottom:3px solid var(--bar-gold);}
+  .card-head h3{font-size:19px; line-height:1.15;}
+  .card-head p{font-size:11.5px; color:var(--bar-soft); margin-top:2px; font-weight:500;}
+  .card-body{padding:2px 18px 4px; display:grid; grid-template-columns:1fr; column-gap:40px;}
+  @media (min-width:760px){ .card-body{grid-template-columns:1fr 1fr;} .row:nth-last-child(2):nth-child(odd){border-bottom:0;} }
+  .row{min-width:0; padding:10px 0; border-bottom:1px dashed var(--line); opacity:0; transform:translateY(8px); transition:opacity .4s ease, transform .4s ease;}
+  .row:last-child{border-bottom:0;}
+  .row.show{opacity:1; transform:none;}
+  .row-top{display:flex; align-items:baseline; gap:8px;}
+  .vd{width:12px; height:12px; border:1.6px solid; border-radius:2px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; align-self:center;}
+  .vd:after{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
+  .vd.v{color:#2F8A57;} .vd.n{color:#D13B2B;}
+  .r-name{font-weight:600; font-size:15.5px; min-width:0; overflow-wrap:anywhere;}
+  .leader{flex:1; min-width:10px; border-bottom:1.5px dotted var(--line); transform:translateY(-4px);}
+  .r-price{font-weight:700; color:var(--chili); font-size:14.5px; white-space:nowrap;}
+  .r-desc{font-size:12px; color:var(--muted); margin:3px 0 0 20px; line-height:1.45;}
+  .no-results{text-align:center; padding:44px 10px; color:var(--muted); font-size:14.5px;}
+
+  /* ---------- Ad block ---------- */
+  .ad-block{margin:8px 0 26px;}
+  #adContainer{max-width:1080px; margin:0 auto; padding:0 18px;}
+  #adContainer:empty{display:none;}
+  .ad-label{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 8px 2px;}
+  .carousel{position:relative; overflow:hidden; border-radius:14px; box-shadow:var(--shadow); border:2px solid var(--bar-gold);}
+  .carousel-track{display:flex; transition:transform .55s cubic-bezier(.65,0,.35,1);}
+  .slide{min-width:100%; position:relative; overflow:hidden; background:var(--bar-bg); aspect-ratio:1672/941;}
+  .slide img{width:100%; height:100%; object-fit:cover; object-position:center; background:#fff;}
+  .slide .caption{position:absolute; left:0; right:0; bottom:0; background:linear-gradient(0deg,rgba(13,16,32,.9) 0%,rgba(13,16,32,.3) 60%,transparent 100%); color:#fff; padding:28px 20px 14px; display:flex; flex-direction:column; gap:6px;}
+  .slide .caption h3{font-size:18px; color:var(--bar-gold);}
+  .slide .caption h3 a{color:inherit; text-decoration:underline; text-underline-offset:3px;}
+  .slide .caption p{font-size:12.5px; color:rgba(255,255,255,.88); max-width:520px;}
+  .cta-row{display:flex; gap:10px; margin-top:2px; flex-wrap:wrap;}
+  .cta{padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:700; display:inline-flex; align-items:center; gap:6px;}
+  .cta.call{background:var(--bar-gold); color:#1B2340;}
+  .cta.visit{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.55);}
+  .carousel-arrow{position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,.38); color:#fff; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; z-index:5;}
+  .carousel-arrow.prev{left:10px;} .carousel-arrow.next{right:10px;}
+  .carousel-dots{display:flex; justify-content:center; gap:6px; padding:12px 0 2px;}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--line); cursor:pointer; transition:.3s;}
+  .dot.active{background:var(--chili); width:20px; border-radius:4px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--bar-bg); color:var(--bar-text); margin-top:18px; padding:32px 18px 20px; border-top:3px solid var(--bar-gold);}
+  .footer-inner{max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:26px;}
+  footer h4{font-family:'Yeseva One',serif; font-weight:400; font-size:19px; color:var(--bar-gold); margin-bottom:8px;}
+  footer p, footer a{font-size:13.5px; line-height:1.8; color:rgba(251,241,220,.86);}
+  footer a.phone{display:block;}
+  .footer-bottom{max-width:1080px; margin:22px auto 0; padding-top:15px; border-top:1px solid rgba(244,182,66,.28); font-size:12px; color:rgba(251,241,220,.65); text-align:center;}
+  footer .agno-link, .agno-link{display:inline !important; font-size:inherit !important; line-height:inherit !important; color:inherit !important; font-weight:700; text-decoration:underline; text-underline-offset:3px;}
+  footer .agno-link:hover{opacity:.8;}
+  @media (max-width:720px){ .footer-inner{grid-template-columns:1fr;} }
+
+  #toTop{position:fixed; bottom:20px; right:16px; width:44px; height:44px; border-radius:50%; background:var(--bar-gold); color:#1B2340; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .3s; z-index:60;}
+  #toTop.show{opacity:1; pointer-events:auto;}
+
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} .steam{display:none;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo-wrap">
+        <div class="logo-fallback" aria-hidden="true">CS</div>
+        <img class="brand-logo" src="images/logo.png" alt="Café Spice Restaurant logo" width="46" height="46" onerror="this.style.display='none'">
+      </div>
+      <div class="brand-text">
+        <div class="name">Café Spice</div>
+        <div class="tagline">Restaurant · Hotel New Grand</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="pill-btn" href="https://maps.google.com/?q=Hotel+New+Grand+Shani+Mandir+Baidyanathdham+Railway+Station+Deoghar" target="_blank" rel="noopener" aria-label="Directions">📍<span class="hide-sm"> Directions</span></a>
+      <a class="pill-btn call" href="tel:+916207223933" aria-label="Call Café Spice Restaurant">📞<span class="hide-sm"> Call</span></a>
+      <div class="theme-switch">
+        <button id="lightBtn" aria-label="Light mode" type="button">☀</button>
+        <button id="darkBtn" aria-label="Dark mode" type="button">☾</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="steam"></span><span class="steam"></span><span class="steam"></span><span class="steam"></span>
+  <div class="hero-inner">
+    <span class="eyebrow">Hotel New Grand · Deoghar</span>
+    <h1>Café <em>Spice</em> Restaurant</h1>
+    <div class="services"><span>Take Away</span><i>◆</i><span>Home Delivery</span><i>◆</i><span>Pick-up</span><i>◆</i><span>Kitty Party</span></div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="search-box">
+    <span aria-hidden="true">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search biryani, paneer, tikka, thali..." aria-label="Search the menu" autocomplete="off">
+  </div>
+  <div class="filters">
+    <div class="sel-wrap">
+      <label class="sr-only" for="catSelect">Category</label>
+      <select id="catSelect"></select>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Veg or Non-Veg filter">
+      <label><input type="radio" name="vegf" value="all" checked><span>All</span></label>
+      <label><input type="radio" name="vegf" value="veg"><span><i class="gv"></i>Veg</span></label>
+      <label><input type="radio" name="vegf" value="non"><span><i class="gn"></i>Non-Veg</span></label>
+    </div>
+  </div>
+</div>
+
+<main class="menu-section">
+  <div class="menu-heading"><h2>Our Menu</h2><span id="itemCount"></span></div>
+  <div id="menuGrid"></div>
+  <div class="no-results" id="noResults" style="display:none;">No dish found. Try another name, category or filter.</div>
+</main>
+
+<!-- Bottom ad slot: filled by JS, or left empty when the ad is placed in the middle of the menu -->
+<div id="adContainer"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Café Spice Restaurant</h4>
+      <p>Breakfast, Indian mains, tandoori starters, Chinese, thali and desserts at Hotel New Grand, Deoghar.</p>
+      <p>Take Away · Home Delivery · Pick-up · Kitty Party</p>
+    </div>
+    <div>
+      <h4>Visit Us</h4>
+      <p>📍 Hotel New Grand, In Front of Shani Mandir,<br>Baidyanathdham Railway Station, Deoghar</p>
+    </div>
+    <div>
+      <h4>Order Now</h4>
+      <a class="phone" href="tel:+916207223933">📞 +91 62072 23933</a>
+      <p>Also on Zomato · Swiggy · Uber Eats</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 <a class="agno-link" href="https://agnotechsolutions.com" target="_blank" rel="noopener">AgnoTech Solutions Pvt. Ltd.</a> All Rights Reserved. · Digital Menu for Café Spice Restaurant, Deoghar</div>
+</footer>
+
+<button id="toTop" aria-label="Scroll to top" type="button">↑</button>
+
+<script>
+// ---------------- Helpers ----------------
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+// ---------------- Theme Toggle ----------------
+const lightBtn = document.getElementById('lightBtn');
+const darkBtn = document.getElementById('darkBtn');
+function applyTheme(theme){
+  if(theme === 'dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    darkBtn.classList.add('active'); lightBtn.classList.remove('active');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    lightBtn.classList.add('active'); darkBtn.classList.remove('active');
+  }
+}
+try {
+  (function initTheme(){
+    let saved = null;
+    try { saved = localStorage.getItem('cafe-spice-theme'); } catch(e){}
+    if(saved === 'dark' || saved === 'light'){ applyTheme(saved); }
+    else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ applyTheme('dark'); }
+    else { applyTheme('light'); }
+  })();
+  lightBtn.addEventListener('click', ()=>{ applyTheme('light'); try{localStorage.setItem('cafe-spice-theme','light');}catch(e){} });
+  darkBtn.addEventListener('click', ()=>{ applyTheme('dark'); try{localStorage.setItem('cafe-spice-theme','dark');}catch(e){} });
+} catch(e){ console.warn('Theme toggle failed', e); }
+
+// ---------------- Menu Data ----------------
+// Source: Hotel New Grand / Café Spice Restaurant printed menu (supplied by the owner).
+// Each category: [name, note, [ [dish, price, description, isVeg(1/0)], ... ]]
+// Obvious spelling mistakes were corrected. "Ask Staff" is shown where the printed
+// price was clearly a misprint (Egg Sandwich, Paneer Malai Tikka) - put the right price there.
+const menuData = [["Breakfast (7:30 AM – 10:30 AM)","",[["Poori Bhaji (4 pcs)","₹110","",1],["Kachori Sabji (4 pcs)","₹120","",1],["Chole Bhature (2 pcs)","₹140","",1]]],["Paratha Aap Ki Pasand","Plain / Butter",[["Aloo Paratha","₹60 / ₹70","Plain ₹60 · Butter ₹70",1],["Lachha Paratha","₹60 / ₹70","Plain ₹60 · Butter ₹70",1],["Sattu Paratha","₹80 / ₹90","Plain ₹80 · Butter ₹90",1],["Paneer Paratha","₹120 / ₹130","Plain ₹120 · Butter ₹130",1],["Gobhi Paratha","₹90 / ₹100","Plain ₹90 · Butter ₹100",1],["Peas Paratha","₹70 / ₹80","Plain ₹70 · Butter ₹80",1],["Onion Paratha","₹65 / ₹75","Plain ₹65 · Butter ₹75",1],["Mix Paratha","₹95 / ₹105","Plain ₹95 · Butter ₹105",1],["Onion Aloo Paratha","₹80 / ₹90","Plain ₹80 · Butter ₹90",1]]],["Eggs To Order","",[["Poached Egg","₹50","",0],["Fried Egg","₹60","",0],["Egg Boiled","₹50","",0],["Egg Omelette","₹70","",0]]],["Hot Beverages","",[["Tea","₹40","",1],["Coffee","₹50","",1],["Milk","₹60","",1],["Black Tea","₹35","",1],["Lemon Tea","₹35","",1],["Black Coffee","₹40","",1]]],["Refreshing Drinks","",[["Fresh Lime Soda (Salt / Sweet)","₹50","",1],["Soft Drinks (By Glass)","₹40","",1],["Fresh Lime Water","₹40","",1],["Jal Jeera","₹35","",1],["Masala Cold Drinks","₹50","",1],["Ice Tea","₹65","",1],["Mineral Water","₹30","",1],["Cold Coffee","₹120","",1],["Cold Coffee With Ice-Cream","₹150","",1],["Lassi (Sweet / Salt)","₹80","",1],["Keshariya Lassi","₹120","",1],["Blue Lagoon","₹120","",1],["Mint Mojito","₹120","",1]]],["Vegetarian Soup","",[["Veg Soup","₹130","",1],["Tomato Soup","₹130","",1],["Cream Soup (Tomato / Mushroom / Veg)","₹150","",1],["Sweet Corn Soup","₹150","Soup prepared with chopped vegetables along with sweet corn.",1],["Lemon Coriander Soup","₹130","Clear broth flavoured with lemon juice.",1],["Vegetable Hot & Sour Soup","₹150","Spicy thick soup with a dash of soya sauce.",1],["Manchow Soup","₹160","Mix vegetable, mushroom, soy and fresh coriander, served with fried noodles.",1],["Vegetable Clear Soup","₹140","",1],["Tomato Dhaniya Shorba","₹150","",1]]],["Non-Veg Soup","",[["Cream of Chicken Soup","₹155","Chicken stock finished with cream and herbs.",0],["Chicken Noodle Soup","₹180","Classic oriental chicken broth with noodles, bok choy, carrot, mushroom and spring onion.",0],["Chicken Lemon Coriander Soup","₹155","Clear broth flavoured with lemon juice.",0],["Chicken Manchow Soup","₹180","Poached diced chicken, egg and fresh coriander, served with fried noodles.",0],["Chicken Clear Soup","₹145","",0],["Chicken Sweet Corn Soup","₹180","",0],["Chicken Hot & Sour Soup","₹180","",0]]],["Salad & Raita","",[["Fresh Garden Green Salad","₹80","",1],["Cucumber Salad","₹70","",1],["Onion Salad","₹70","",1],["Healthy Sprouts Salad","₹125","Mix sprouts with fresh tomatoes and onion tossed with lemon dressing.",1],["Kachumber Salad","₹70","",1],["Raita","₹100","",1],["Boondi Raita","₹90","",1],["Mix Raita","₹90","",1],["Onion Raita","₹90","",1],["Pineapple Raita","₹130","",1],["Cucumber Raita","₹90","",1],["Fruit Raita","₹130","",1],["Plain Curd","₹80","",1]]],["Papad","",[["Papad Dry","₹20","",1],["Papad Fry","₹25","",1],["Masala Papad (Dry / Fry)","₹80","",1]]],["Indian Bread Selection","",[["Fulka Roti (Plain / Butter)","₹25 / ₹30","Plain ₹25 · Butter ₹30",1],["Tandoori Roti (Plain / Butter)","₹30 / ₹35","Plain ₹30 · Butter ₹35",1],["Missi Roti","₹45","",1],["Naan (Plain / Butter)","₹60 / ₹70","Plain ₹60 · Butter ₹70",1],["Laccha Naan","₹80","",1],["Stuffed Naan","₹100","",1],["Kashmiri Naan","₹120","",1],["Garlic Naan","₹80","",1],["Butter Garlic Naan","₹90","",1],["Paneer Kulcha","₹120","",1],["Masala Kulcha / Mix Kulcha","₹100","",1],["Amritsari Kulcha","₹110","",1]]],["Dal","",[["Plain Dal","₹90","",1],["Yellow Dal Tadka","₹170","",1],["Yellow Dal Fry","₹160","",1],["Dal Makhani","₹220","",1],["Dal Tadka","₹180","",1],["Dal Panchmel","₹200","",1]]],["Non-Veg Rice","",[["Chicken Biryani","₹300","",0],["Egg Biryani","₹210","",0],["Mutton Biryani","₹370","",0],["Egg Fried Rice","₹180","",0],["Mix Fried Rice","₹250","",0],["Chicken Schezwan Rice","₹260","",0],["Egg Schezwan Rice","₹210","",0],["Mix Schezwan Fried Rice","₹260","",0]]],["Basmati Khazana","",[["Steamed Rice","₹140","",1],["Jeera Rice","₹180","",1],["Veg Pulao","₹190","",1],["Curd Rice","₹180","",1],["Paneer Pulao","₹200","",1],["Kashmiri Pulao","₹230","",1],["Veg Schezwan Rice","₹220","",1],["Veg Fried Rice","₹180","",1],["Peas Pulao","₹190","",1],["Navratan Pulao","₹230","",1],["Veg Khichdi","₹180","",1],["Dal Khichdi","₹160","",1],["Veg Biryani","₹240","",1]]],["Paneer Aap Ki Pasand","",[["Paneer Butter Masala","₹290","",1],["Palak Paneer","₹280","",1],["Paneer Methi Masala","₹280","",1],["Paneer Kadhai","₹300","",1],["Mutter Paneer","₹270","",1],["Paneer Lababdar","₹280","",1],["Paneer Do Pyaza","₹280","",1],["Paneer Jalfrezi","₹290","",1],["Paneer Korma","₹300","",1],["Paneer Navratan Korma","₹300","",1],["Paneer Mushroom Masala","₹300","",1],["Paneer Malai Kofta","₹290","",1],["Paneer Pasanda","₹310","",1],["Paneer Handi","₹290","",1],["Paneer Tikka Masala","₹300","",1],["Paneer Kaju Masala","₹320","",1]]],["Mushroom Aap Ki Pasand","",[["Mushroom Do Pyaza","₹270","",1],["Mushroom Masala","₹270","",1],["Mutter Mushroom","₹265","",1],["Mushroom Kadhai","₹265","",1],["Mushroom Handi","₹265","",1]]],["Seasonal Bhujiya","",[["Mix Bhujiya","₹140","",1],["Aloo Bhujiya","₹100","",1],["Parwal Bhujiya","₹140","",1],["Bhindi Bhujiya","₹140","",1],["Gobhi Bhujiya","₹140","",1],["Karela Bhujiya","₹120","",1]]],["Seasonal Vegetable","",[["Aloo Parwal Masala","₹200","",1],["Aloo Gobhi Masala","₹200","",1],["Bhindi Masala","₹220","",1],["Dum Aloo","₹200","",1],["Kashmiri Dum Aloo","₹260","",1],["Mix Veg","₹250","",1],["Veg Jhalfrezi","₹260","",1],["Navratan Korma","₹270","",1],["Veg Kofta Curry","₹260","",1],["Chana Masala","₹230","",1],["Malai Kofta","₹270","",1]]],["Indian Mains Non-Veg","",[["Fish Curry / Fry","₹190 / ₹170","Curry ₹190 · Fry ₹170",0],["Fish Do Pyaza","₹190","",0],["Fish Tikka Masala (4 pcs)","₹220","",0],["Fish Kadhai (4 pcs)","₹300","",0],["Fish Mustard Curry (2 pcs)","₹190","",0],["Fish Kalaiya Masala (4 pcs)","₹300","",0],["Mutton Rogan Josh","₹420","",0],["Mutton Bhuna Masala","₹420","",0],["Mutton Do Pyaza","₹420","",0],["Mutton Curry (4 pcs)","₹420","",0],["Mutton Handi (8 pcs)","₹800","",0],["Chicken Kadhai (4 pcs)","₹360","",0],["Butter Chicken (2 pcs)","₹270","",0],["Chicken Tikka Masala","₹360","",0],["Chicken Lababdar","₹420","",0],["Chicken Curry (2 pcs)","₹240","",0],["Chicken Do Pyaza (2 pcs)","₹270","",0],["Chicken Masala (2 pcs)","₹290","",0],["Chicken Kaliya Masala","₹340","",0],["Chicken Jhalfrezi (2 pcs)","₹225","",0],["Chicken Kassa (2 pcs)","₹270","",0],["Chicken Handi (4 pcs)","₹380","",0],["Chicken Bharta","₹300","",0],["Chicken Desi Style (Half / Full)","₹400 / ₹650","Half ₹400 · Full ₹650",0],["Chicken Reshmi Butter Masala","₹390","",0],["Green Chicken Masala (2 pcs)","₹280","",0],["Whole Chicken Masala","₹630","",0],["Chicken Boneless Masala","₹390","",0],["Murgh Mussalam (Half / Full)","₹400 / ₹650","Half ₹400 · Full ₹650",0],["Egg Curry (2 pcs)","₹140","",0],["Egg Masala (2 pcs)","₹160","",0],["Egg Do Pyaza (2 pcs)","₹150","",0],["Egg Tadka (2 pcs)","₹190","",0],["Omelette Curry (2 pcs)","₹140","",0]]],["Evening Surprise","",[["Egg Pakoda (2 pcs)","₹140","",0],["Assorted Veg Pakoda (Mix)","₹190","",1],["Onion Pakoda","₹160","",1],["French Fry","₹120","",1],["Veg Sandwich (Plain / Toasted)","₹125","",1],["Bread Toast With Jam Butter (4 pcs)","₹90","",1],["Paneer Pakoda","₹210","",1],["Veg Cutlet","₹140","",1],["Tandoori Chicken Tikka Sandwich","₹210","",0],["Bread Omelette","₹75","",0],["Chicken Sandwich","₹190","",0],["Egg Sandwich","Ask Staff","",0],["Plain Toast","₹60","",1]]],["Oriental Mains (Veg)","",[["Veg Chowmein","₹210","",1],["Paneer Chowmein","₹250","",1],["Paneer Schezwan Chowmein","₹260","",1],["Veg Hakka Chowmein","₹200","",1],["Veg Chopsuey","₹280","",1],["Veg Schezwan Chowmein","₹230","",1],["Mix Chowmein","₹290","",1]]],["Non-Veg Chinese","",[["Egg Chowmein","₹220","",0],["Egg Schezwan Chowmein","₹230","",0],["Chicken Chowmein","₹250","",0],["Chicken Schezwan Chowmein","₹260","",0],["Mix Chowmein","₹280","",0],["Chicken Chopsuey","₹290","",0]]],["Vegetarian Starters","",[["Wok Tossed Chilli Paneer","₹300","",1],["Honey Chilli Potato","₹230","",1],["Vegetable Manchurian","₹250","",1],["Veg Spring Roll","₹220","",1],["Paneer 65","₹300","",1],["Cheese Ball","₹300","",1],["Hara Bhara Kebab","₹160","",1],["Peanut Masala","₹120","",1],["Hara Masala Paneer Tikka","₹290","",1],["Schezwan Mushroom","₹270","",1],["Salt & Pepper American Corn","₹240","",1],["Crispy Chilli Baby Corn","₹240","",1],["Sautéed Corn","₹240","",1],["Mushroom Manchurian","₹270","",1],["Chana Chilli","₹210","",1],["Mushroom Chilli","₹270","",1],["Mushroom Tikka","₹270","",1],["Paneer Malai Tikka","Ask Staff","",1],["Paneer Cutlet","₹180","",1],["Paneer Tikka","₹290","",1],["Achari Paneer Tikka","₹290","",1],["Veg Hariyali Seekh Kabab","₹190","",1],["Paneer Manchurian","₹280","",1],["Paneer Chilli (8 pcs)","₹290","",1]]],["Non-Veg Starters","",[["Sarson Fish Tikka (8 pcs)","₹410","",0],["Fish Amritsari (Boneless)","₹410","",0],["Murg Seekh Kabab","₹310","",0],["Chicken Tikka","₹340","",0],["Chicken Pahari Tikka","₹350","",0],["Chicken Hariyali Tikka","₹310","",0],["Chicken Afghani","₹380","",0],["Chicken Kastoori Tikka","₹310","",0],["Chicken Badami Tikka","₹310","",0],["Chicken Kalimirch Tikka","₹310","",0],["Tandoori Chicken (Full / Half)","₹525 / ₹350","Full ₹525 · Half ₹350",0],["Murgh Malai Tikka","₹340","",0],["Chicken Lollipop (6 pcs)","₹330","",0],["Chicken Chilli (Bone)","₹260","",0],["Chicken 65","₹310","",0],["Chicken Spring Roll","₹260","",0],["Chicken Manchurian","₹300","",0],["Hotel New Grand Special (Chicken Platter)","₹600","",0],["Fish Chilli","₹399","",0],["Chicken Chilli Boneless","₹350","",0],["Chicken Crispy","₹290","",0],["Chicken Pakoda","₹290","",0],["Chicken Reshmi Kabab","₹360","",0],["Chicken Tangdi Kabab (4 pcs)","₹360","",0],["Chicken Tandoori Roast (2 pcs)","₹370","",0]]],["Thali","Minimum order 5 pc (as printed on the menu)",[["Veg Thali","₹250","Plain Rice, Plain Dal, Aloo Parwal / Aloo Gobhi Sabji, Aloo Bhujia, Papad, Salad, Sweet (1 pc).",1],["Special Thali","₹300","Jeera Rice, Tandoori Roti, Dal Fry, Aloo Parwal / Aloo Gobhi Sabji, Mix Veg, Boondi Raita, Aloo Bhujia, Papad, Salad, Sweet (1 pc).",1],["Grand Special Thali","₹350","Jeera Rice, Dal Fry, Butter Naan (1), Tandoori Roti, Paneer Butter Masala, Mix Veg, Aloo Parwal / Aloo Gobhi Sabji, Boondi Raita, Aloo Bhujia, Papad, Salad, Sweet (1 pc).",1]]],["Desserts","",[["Gulab Jamun (2 pcs)","₹50","",1],["Raj Bhog (2 pcs)","₹50","",1],["Rasgulla (2 pcs)","₹50","",1]]],["Ice Cream (Cup)","",[["Vanilla","₹25","",1],["Butter Scotch","₹50","",1],["Kesar Pista","₹55","",1],["Tricon","₹55","",1]]],["Ice Cream Scoop (2 Scoops)","",[["Vanilla","₹80","",1],["Strawberry","₹80","",1],["Butter Scotch","₹80","",1],["Chocolate","₹80","",1],["Kesar Pista","₹100","",1]]]];
+
+const menu = [];
+menuData.forEach(([cat, note, rows]) => {
+  rows.forEach(r => menu.push({ name:r[0], price:r[1], desc:r[2] || '', veg:r[3] === 1, cat, note }));
+});
+const categoryList = menuData.map(c => c[0]);
+const catNotes = {};
+menuData.forEach(c => { catNotes[c[0]] = c[1]; });
+
+const gridEl = document.getElementById('menuGrid');
+const adContainer = document.getElementById('adContainer');
+const noResults = document.getElementById('noResults');
+const itemCount = document.getElementById('itemCount');
+const searchInput = document.getElementById('searchInput');
+const catSelect = document.getElementById('catSelect');
+let activeCat = 'All';
+let vegMode = 'all';
+
+function renderSelect(){
+  try {
+    catSelect.innerHTML = ['All', ...categoryList].map(c =>
+      `<option value="${escapeHTML(c)}">${c === 'All' ? 'All Categories' : escapeHTML(c)}</option>`).join('');
+    catSelect.value = activeCat;
+  } catch(e){ console.warn('Category list failed', e); }
+}
+
+function rowHTML(i){
+  return `
+    <div class="row">
+      <div class="row-top">
+        <span class="vd ${i.veg ? 'v' : 'n'}" title="${i.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+        <span class="r-name">${escapeHTML(i.name)}</span>
+        <span class="leader"></span>
+        <span class="r-price">${escapeHTML(i.price)}</span>
+      </div>
+      ${i.desc ? `<div class="r-desc">${escapeHTML(i.desc)}</div>` : ''}
+    </div>`;
+}
+// Category cards are stacked full-width in menu order; dishes sit in two aligned columns inside each card.
+function layoutCards(cards){
+  return `<div class="cards">${cards.map(c => c.html).join('')}</div>`;
+}
+function cardHTML(cat, items){
+  const note = catNotes[cat];
+  return {
+    weight: items.length + 2,
+    html: `
+    <section class="cat-card">
+      <div class="card-head"><h3>${escapeHTML(cat)}</h3>${note ? `<p>${escapeHTML(note)}</p>` : ''}</div>
+      <div class="card-body">${items.map(rowHTML).join('')}</div>
+    </section>`
+  };
+}
+
+// ---------------- Advertisement Carousel ----------------
+// Put your ad images in an "images" folder next to this index.html file
+// or this will 404. Call number is always AgnoTech's advertisement line.
+const AGNO_SITE = "https://agnotechsolutions.com";
+const advertisements = [
+  { id:"ad-001", image:"images/Self_Ads_Hindi.png",   title:"AgnoTech Solutions", description:"Your Digital Partner", phone:"+91 99346 77588", link:AGNO_SITE },
+  { id:"ad-002", image:"images/Self_Ads_English.png", title:"AgnoTech Solutions", description:"Your Digital Partner", phone:"+91 99346 77588", link:AGNO_SITE },
+  { id:"ad-003", image:"images/Self_Ads_Hindi.png",   title:"AgnoTech Solutions", description:"Your Digital Partner", phone:"+91 99346 77588", link:AGNO_SITE },
+  { id:"ad-004", image:"images/Self_Ads_English.png", title:"AgnoTech Solutions", description:"Your Digital Partner", phone:"+91 99346 77588", link:AGNO_SITE }
+];
+
+function adBlockHTML(){
+  return `
+    <div class="ad-block" id="advertisements">
+      <div class="ad-label">Advertisement</div>
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="track">
+          ${advertisements.map(ad => `
+            <div class="slide" data-id="${escapeHTML(ad.id)}">
+              <img src="${escapeHTML(ad.image)}" alt="${escapeHTML(ad.title)}" loading="lazy"
+                   onerror="this.closest('.slide').style.background='#1B2340'; this.style.display='none';">
+              <div class="caption">
+                <h3><a href="${escapeHTML(ad.link)}" target="_blank" rel="noopener">${escapeHTML(ad.title)}</a></h3>
+                <p>${escapeHTML(ad.description)}</p>
+                <div class="cta-row">
+                  <a class="cta call" href="tel:${ad.phone.replace(/[^0-9+]/g,'')}">📞 Call Now</a>
+                  <a class="cta visit" href="${escapeHTML(ad.link)}" target="_blank" rel="noopener">📍 Visit</a>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <button class="carousel-arrow prev" aria-label="Previous ad" type="button">‹</button>
+        <button class="carousel-arrow next" aria-label="Next ad" type="button">›</button>
+      </div>
+      <div class="carousel-dots" id="dots"></div>
+    </div>`;
+}
+
+let adTimer = null;
+function initAdCarousel(){
+  try {
+    if (adTimer) { clearInterval(adTimer); adTimer = null; }
+    const track = document.getElementById('track');
+    const carouselEl = document.getElementById('carousel');
+    const dotsEl = document.getElementById('dots');
+    if (!track || !carouselEl || !dotsEl) return;
+    const slides = track.children;
+    if (!slides.length) return;
+    let current = 0;
+
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < slides.length; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => { goTo(i); resetAdTimer(); });
+      dotsEl.appendChild(d);
+    }
+    function goTo(i){
+      current = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      [...dotsEl.children].forEach((d, idx) => d.classList.toggle('active', idx === current));
+    }
+    function next(){ goTo(current + 1); }
+    function prev(){ goTo(current - 1); }
+    const nextBtn = carouselEl.querySelector('.carousel-arrow.next');
+    const prevBtn = carouselEl.querySelector('.carousel-arrow.prev');
+    if (nextBtn) nextBtn.addEventListener('click', () => { next(); resetAdTimer(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prev(); resetAdTimer(); });
+    function startAdTimer(){ clearInterval(adTimer); adTimer = setInterval(next, 4200); }
+    function resetAdTimer(){ startAdTimer(); }
+    startAdTimer();
+    carouselEl.addEventListener('mouseenter', () => clearInterval(adTimer));
+    carouselEl.addEventListener('mouseleave', startAdTimer);
+    let touchStartX = 0;
+    carouselEl.addEventListener('touchstart', e => { if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX; }, { passive:true });
+    carouselEl.addEventListener('touchend', e => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); resetAdTimer(); }
+    }, { passive:true });
+  } catch(e){ console.warn('Ad carousel failed', e); }
+}
+
+// ---------------- Randomized Ad Placement ----------------
+// ~35% of page loads (about 3 in 10) show the ad inside the menu after roughly
+// 60-70% of the category sections; the other ~65% (about 7 in 10) show it at the
+// bottom, just above the footer. Re-rolled on EVERY page load (nothing is saved),
+// but NOT on filter/search changes, so the ad never jumps while someone is browsing.
+function getAdPlacementMode(){
+  return Math.random() < 0.35 ? 'middle' : 'bottom';
+}
+const adPlacementMode = getAdPlacementMode();
+
+function renderMenu(){
+  try {
+    const q = searchInput.value.trim().toLowerCase();
+    const items = menu.filter(i =>
+      (activeCat === 'All' || i.cat === activeCat) &&
+      (vegMode === 'all' || (vegMode === 'veg' ? i.veg : !i.veg)) &&
+      (!q || (i.name + ' ' + i.desc + ' ' + i.cat).toLowerCase().includes(q))
+    );
+
+    itemCount.textContent = items.length ? `${items.length} item${items.length > 1 ? 's' : ''}` : '';
+    noResults.style.display = items.length ? 'none' : 'block';
+
+    let adInGrid = false;
+    if (!items.length) {
+      gridEl.innerHTML = '';
+    } else if (activeCat === 'All') {
+      const cats = categoryList.filter(c => items.some(i => i.cat === c));
+      let adInsertIndex = cats.length; // default: bottom
+      if (adPlacementMode === 'middle' && cats.length > 1) {
+        adInsertIndex = Math.min(cats.length - 1, Math.max(1, Math.ceil(cats.length * 0.65)));
+      }
+      const cards = cats.map(c => cardHTML(c, items.filter(i => i.cat === c)));
+      if (adInsertIndex < cats.length) {
+        gridEl.innerHTML =
+          layoutCards(cards.slice(0, adInsertIndex)) +
+          adBlockHTML() +
+          layoutCards(cards.slice(adInsertIndex));
+        adInGrid = true;
+      } else {
+        gridEl.innerHTML = layoutCards(cards);
+      }
+    } else {
+      gridEl.innerHTML = layoutCards([cardHTML(activeCat, items)]);
+    }
+
+    // Exactly ONE ad block at any time: inside the menu (middle) or above the footer (bottom).
+    adContainer.innerHTML = adInGrid ? '' : adBlockHTML();
+    initAdCarousel();
+
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.row').forEach((el, idx) => {
+        setTimeout(() => el.classList.add('show'), Math.min(idx, 40) * 12);
+      });
+    });
+  } catch(e){
+    console.warn('Menu render failed', e);
+    try { document.querySelectorAll('.row').forEach(el => el.classList.add('show')); } catch(_){}
+  }
+}
+
+try {
+  renderSelect();
+  catSelect.addEventListener('change', () => { activeCat = catSelect.value; renderMenu(); });
+  document.querySelectorAll('input[name="vegf"]').forEach(r =>
+    r.addEventListener('change', () => { if (r.checked) { vegMode = r.value; renderMenu(); } }));
+  searchInput.addEventListener('input', renderMenu);
+  renderMenu();
+} catch(e){ console.warn('Menu init failed', e); }
+
+// ---------------- Scroll to top ----------------
+try {
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => { toTop.classList.toggle('show', window.scrollY > 400); }, {passive:true});
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+} catch(e){ console.warn('Scroll-to-top failed', e); }
+</script>
+<script>window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
